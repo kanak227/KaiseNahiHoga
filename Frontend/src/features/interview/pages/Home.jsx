@@ -2,11 +2,17 @@ import React, { useState, useRef } from 'react'
 import "../style/home.scss"
 import { useInterview } from '../hooks/useInterview.js'
 import { useNavigate } from 'react-router'
+import { ArrowLeft, LogOut, Upload, FileText, Sparkles, ChevronRight, Briefcase, User, CheckCircle, CloudUpload, Info } from 'lucide-react'
+
+import { useAuth } from '../../auth/hooks/useAuth'
+
 
 const Home = () => {
 
     const { loading, generateReport, reports } = useInterview()
+    const { handleLogout, user } = useAuth()
     const [jobDescription, setJobDescription] = useState("")
+
     const [selfDescription, setSelfDescription] = useState("")
     const [resumeFile, setResumeFile] = useState(null)
     const resumeInputRef = useRef()
@@ -29,10 +35,26 @@ const Home = () => {
 
     return (
         <div className='home-page'>
+            <nav className='dashboard-nav'>
+                <button className='back-link' onClick={() => navigate('/')}>
+                    <ArrowLeft size={16} /> Home
+                </button>
+                <div className='logo-dashboard'>
+                    <img src='/logo.png' alt='Logo' style={{ height: '28px', borderRadius: '4px' }} />
+                </div>
+                <div className='user-actions'>
+                    <span className='user-name'>Welcome, {user?.username}</span>
+                    <button className='logout-btn' onClick={handleLogout}>
+                        <LogOut size={16} /> Logout
+                    </button>
+                </div>
+            </nav>
+
 
             {/* Page Header */}
             <header className='page-header'>
                 <h1>Create Your Custom <span className='highlight'>Interview Plan</span></h1>
+
                 <p>Let our AI analyze the job requirements and your unique profile to build a winning strategy.</p>
             </header>
 
@@ -44,9 +66,10 @@ const Home = () => {
                     <div className='panel panel--left'>
                         <div className='panel__header'>
                             <span className='panel__icon'>
-                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2" /><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /></svg>
+                                <Briefcase size={18} />
                             </span>
                             <h2>Target Job Description</h2>
+
                             <span className='badge badge--required'>Required</span>
                         </div>
                         <textarea
@@ -65,9 +88,10 @@ const Home = () => {
                     <div className='panel panel--right'>
                         <div className='panel__header'>
                             <span className='panel__icon'>
-                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></svg>
+                                <User size={18} />
                             </span>
                             <h2>Your Profile</h2>
+
                         </div>
 
                         {/* Upload Resume */}
@@ -79,11 +103,12 @@ const Home = () => {
                             <label className='dropzone' htmlFor='resume'>
                                 <span className='dropzone__icon'>
                                     {resumeFile ? (
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#10b981" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><polyline points="22 4 12 14.01 9 11.01" /></svg>
+                                        <CheckCircle size={28} color="#10b981" />
                                     ) : (
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="16 16 12 12 8 16" /><line x1="12" y1="12" x2="12" y2="21" /><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3" /></svg>
+                                        <CloudUpload size={28} />
                                     )}
                                 </span>
+
                                 <p className='dropzone__title'>{resumeFile ? `Selected: ${resumeFile.name}` : 'Click to upload or drag & drop'}</p>
                                 <p className='dropzone__subtitle'>{resumeFile ? 'Click to change file' : 'PDF or DOCX (Max 5MB)'}</p>
                                 <input
@@ -116,10 +141,11 @@ const Home = () => {
                         {/* Info Box */}
                         <div className='info-box'>
                             <span className='info-box__icon'>
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" stroke="#1a1f27" strokeWidth="2" /><line x1="12" y1="16" x2="12.01" y2="16" stroke="#1a1f27" strokeWidth="2" /></svg>
+                                <Info size={16} />
                             </span>
                             <p>Either a <strong>Resume</strong> or a <strong>Self Description</strong> is required to generate a personalized plan.</p>
                         </div>
+
                     </div>
                 </div>
 
@@ -133,9 +159,10 @@ const Home = () => {
                         {loading ? (
                             <span className='btn-spinner'></span>
                         ) : (
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z" /></svg>
+                            <Sparkles size={16} />
                         )}
                         {loading ? 'Generating Strategy...' : 'Generate My Interview Strategy'}
+
                     </button>
 
                 </div>

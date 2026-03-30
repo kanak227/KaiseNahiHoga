@@ -59,6 +59,28 @@ $severity-low: #3fb950;
     justify-content: space-between;
     gap: 0.25rem;
 
+    .back-link {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: none;
+        border: none;
+        color: $text-muted;
+        font-size: 0.8rem;
+        font-weight: 500;
+        cursor: pointer;
+        padding: 0.5rem 0.75rem;
+        margin-bottom: 1rem;
+        border-radius: 0.5rem;
+        transition: color 0.15s, background-color 0.15s;
+
+        &:hover {
+            color: #fff;
+            background-color: $bg-panel;
+        }
+    }
+
+
 
 
 
