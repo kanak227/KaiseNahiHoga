@@ -2,7 +2,6 @@
 
 Kaisenahihoga is a next-generation, AI-driven interview preparation platform that helps job seekers master their next big career opportunity. Using Google's **Gemini AI**, it analyzes target job descriptions against your unique profile to generate high-quality interview reports, personalized roadmaps, and custom resumes.
 
-![Kaisenahihoga Preview]
 ![alt text](image.png)
 ![alt text](image-1.png)
 ![alt text](image-2.png)
